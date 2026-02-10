@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Space Digital Sanctuary</title>
+    <style>
+        /* ... (Todo el estilo anterior se mantiene) ... */
+        
+        /* Estilo para el selector de idioma */
+        .lang-switch {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid var(--accent);
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <button class="lang-switch" onclick="toggleLanguage()" id="langBtn">English</button>
+
+    <header>
+        <h1 id="mainTitle">ZEN SPACE</h1>
+        <p class="subtitle" id="mainSubtitle">Elegí tu frecuencia de calma</p>
+    </header>
+
+    <div class="grid">
+        <div class="card" onclick="location.href='respiracion.html'">
+            <span class="icon">🌊</span>
+            <h3 id="card1Title">Respiración Rítmica</h3>
+            <p id="card1Desc">Sincronía visual para calmar el sistema nervioso.</p>
+        </div>
+
+        <div class="card" onclick="location.href='foco.html'">
+            <span class="icon">🪐</span>
+            <h3 id="card2Title">Foco ADHD</h3>
+            <p id="card2Desc">Ruido marrón y partículas en movimiento constante.</p>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            es: {
+                btn: "English",
+                title: "ZEN SPACE",
+                subtitle: "Elegí tu frecuencia de calma",
+                c1T: "Respiración Rítmica",
+                c1D: "Sincronía visual para calmar el sistema nervioso.",
+                c2T: "Foco ADHD",
+                c2D: "Ruido marrón y partículas en movimiento constante."
+            },
+            en: {
+                btn: "Español",
+                title: "ZEN SPACE",
+                subtitle: "Choose your frequency of calm",
+                c1T: "Rhythmic Breathing",
+                c1D: "Visual synchrony to soothe the nervous system.",
+                c2T: "ADHD Focus",
+                c2D: "Brown noise and particles in constant motion."
+            }
+        };
+
+        let currentLang = 'es';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'es' ? 'en' : 'es';
+            const lang = translations[currentLang];
+
+            // Actualizar textos
+            document.getElementById('langBtn').innerText = lang.btn;
+            document.getElementById('mainTitle').innerText = lang.title;
+            document.getElementById('mainSubtitle').innerText = lang.subtitle;
+            document.getElementById('card1Title').innerText = lang.c1T;
+            document.getElementById('card1Desc').innerText = lang.c1D;
+            document.getElementById('card2Title').innerText = lang.c2T;
+            document.getElementById('card2Desc').innerText = lang.c2D;
+        }
+    </script>
+</body>
+</html>
