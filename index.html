@@ -3,11 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zen Space Digital Sanctuary</title>
+    <title>Zen Space | Digital Sanctuary</title>
     <style>
-        /* ... (Todo el estilo anterior se mantiene) ... */
-        
-        /* Estilo para el selector de idioma */
+        :root {
+            --bg: #020617;
+            --card-bg: rgba(30, 41, 59, 0.5);
+            --accent: #60a5fa;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
         .lang-switch {
             position: absolute;
             top: 20px;
@@ -19,7 +34,66 @@
             border-radius: 20px;
             cursor: pointer;
             font-size: 0.8rem;
+            transition: 0.3s;
         }
+
+        header {
+            text-align: center;
+            padding: 80px 20px 40px 20px;
+        }
+
+        h1 {
+            font-weight: 200;
+            letter-spacing: 8px;
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        .sanctuary-label {
+            letter-spacing: 5px;
+            font-size: 0.7rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+
+        .subtitle {
+            margin-top: 30px;
+            opacity: 0.6;
+            font-style: italic;
+            font-weight: 200;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            width: 90%;
+            max-width: 1000px;
+            padding: 40px 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(12px);
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(96, 165, 250, 0.2);
+        }
+
+        .icon { font-size: 3.5rem; margin-bottom: 20px; display: block; }
+        h3 { margin: 10px 0; font-weight: 400; letter-spacing: 1px; }
+        p { font-size: 0.95rem; opacity: 0.7; line-height: 1.6; }
     </style>
 </head>
 <body>
@@ -28,17 +102,18 @@
 
     <header>
         <h1 id="mainTitle">ZEN SPACE</h1>
+        <div class="sanctuary-label">Digital Sanctuary</div>
         <p class="subtitle" id="mainSubtitle">Elegí tu frecuencia de calma</p>
     </header>
 
     <div class="grid">
-        <div class="card" onclick="location.href='respiracion.html'">
+        <div class="card" onclick="alert('Próximamente...')">
             <span class="icon">🌊</span>
             <h3 id="card1Title">Respiración Rítmica</h3>
             <p id="card1Desc">Sincronía visual para calmar el sistema nervioso.</p>
         </div>
 
-        <div class="card" onclick="location.href='foco.html'">
+        <div class="card" onclick="alert('Próximamente...')">
             <span class="icon">🪐</span>
             <h3 id="card2Title">Foco ADHD</h3>
             <p id="card2Desc">Ruido marrón y partículas en movimiento constante.</p>
@@ -49,7 +124,6 @@
         const translations = {
             es: {
                 btn: "English",
-                title: "ZEN SPACE",
                 subtitle: "Elegí tu frecuencia de calma",
                 c1T: "Respiración Rítmica",
                 c1D: "Sincronía visual para calmar el sistema nervioso.",
@@ -58,7 +132,6 @@
             },
             en: {
                 btn: "Español",
-                title: "ZEN SPACE",
                 subtitle: "Choose your frequency of calm",
                 c1T: "Rhythmic Breathing",
                 c1D: "Visual synchrony to soothe the nervous system.",
@@ -72,10 +145,7 @@
         function toggleLanguage() {
             currentLang = currentLang === 'es' ? 'en' : 'es';
             const lang = translations[currentLang];
-
-            // Actualizar textos
             document.getElementById('langBtn').innerText = lang.btn;
-            document.getElementById('mainTitle').innerText = lang.title;
             document.getElementById('mainSubtitle').innerText = lang.subtitle;
             document.getElementById('card1Title').innerText = lang.c1T;
             document.getElementById('card1Desc').innerText = lang.c1D;
@@ -85,3 +155,4 @@
     </script>
 </body>
 </html>
+        
